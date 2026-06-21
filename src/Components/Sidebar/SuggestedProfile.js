@@ -12,7 +12,8 @@ export default function SuggestedProfile({profileDocId,username,profileId,userId
     src: `/images/avatars/${username}.jpg`,
     alt: "img profile",
     imageWrapperStyle: "w-8 flex mr-3",
-    imageStyle: "rounded-full"
+    imageStyle: "rounded-full object-cover aspect-square",
+    onError: (e) => { e.target.onerror = null; e.target.src = "/images/avatars/default.png"; }
   };
   const [followed, setFollowed] = useState(false);
   async function handleFollowUser() {

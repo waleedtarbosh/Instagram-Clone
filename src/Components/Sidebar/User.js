@@ -8,11 +8,12 @@ const User = ({ fullName, username }) => {
     src: `/images/avatars/${username}.jpg`,
     alt: "img profile",
     imageWrapperStyle: "w-16 flex mr-3",
-    imageStyle: "rounded-full",
+    imageStyle: "rounded-full object-cover aspect-square",
+    onError: (e) => { e.target.onerror = null; e.target.src = "/images/avatars/default.png"; }
   };
 
   return (
-    <Link to={ROUTES.PROFILE} className="grid grid-cols-4 gap-4 mb-6 items-center">
+    <Link to={`/p/${username}`} className="grid grid-cols-4 gap-4 mb-6 items-center">
       <div className="flex items-center justify-between col-span-1">
         <Image {...ProfileImageProps}></Image>
       </div>
