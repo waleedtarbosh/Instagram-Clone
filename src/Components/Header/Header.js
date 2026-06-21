@@ -40,8 +40,8 @@ const logoutIconProps = {
   clipRule: "",
 };
 
-const links = [
-  { id: 1, to: ROUTES.PROFILE, label: "Profile" },
+const getLinks = (username) => [
+  { id: 1, to: `/p/${username}`, label: "Profile" },
   { id: 2, to: ROUTES.SETTINGS, label: "Settings" },
 ];
 
@@ -92,13 +92,14 @@ export default function Header() {
                   <div className="flex flex-col items-center cursor-pointer">
                     <img
                       src={`/images/avatars/${user.displayName}.jpg`}
+                      onError={(e) => { e.target.onerror = null; e.target.src = "/images/avatars/default.png"; }}
                       alt="Profile"
-                      className="rounded-full h-8 w-8 flex"
+                      className="rounded-full h-8 w-8 flex object-cover"
                       onClick={handleImageClick}
                     />
                     {isDropdownVisible && (
                       <div className="dropdown-content absolute mt-6 flex flex-col">
-                        {links.map((link) => (
+                        {getLinks(user.displayName).map((link) => (
                           <button
                             key={link.id}
                             onClick={() => {

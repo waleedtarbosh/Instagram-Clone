@@ -25,7 +25,7 @@ function App() {
         <Route path={ROUTES.SIGN_UP} element={<SignUp />} />
         <Route element={<Layout />}>
             <Route index element={<Dashboard />} />
-            <Route path={ROUTES.PROFILE} element={<MyProfile />} />
+            <Route path={ROUTES.PROFILE} element={<FriendsProfile />} />
             <Route path={ROUTES.FRIENDS_PROFILE} element={<FriendsProfile/>} />
             <Route path={ROUTES.SETTINGS} element={<Settings />} />
           </Route>
